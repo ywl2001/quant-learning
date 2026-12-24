@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>量化研究入門學習網站</title>
+<meta name="description" content="給零基礎者的量化研究學習網站：學習路線圖、回測陷阱實驗、五個台股 Python 專案、真實案例與論文。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;700;800&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav id="nav" aria-label="主選單"></nav>
+<main>
+
+<section id="v-home">
+<div class="band hero"><div><h1>從零開始，學會做可信的量化研究</h1>
+<p style="margin-top:20px">量化研究是用資料和統計，找出扣掉成本後仍然站得住腳的投資規律。這張路線圖告訴你先學什麼、學到哪裡可以換下一站，以及最後怎麼拿台股資料做出自己的研究。</p>
+<p>不需要金融或程式背景。點任何一站，看它要學到什麼程度。</p>
+<a class="go" href="#path">看完整學習路線</a><a class="go alt" href="#traps">先玩回測實驗</a></div>
+<svg id="map" role="group" aria-label="學習路線圖：基礎、統計與金融、研究方法三個階段，之後分成賣方定價、買方研究、高頻三條路線"></svg></div>
+<div class="band amber"><h2>學量化最難的是不要騙自己</h2><div class="three">
+<div><span class="big">−58%</span><p>97 個學術論文裡的選股規律，發表後的報酬平均比原本低了這麼多。</p><small style="color:inherit"><a href="https://doi.org/10.1111/jofi.12365">McLean 與 Pontiff，2016</a></small></div>
+<div><span class="big">t &gt; 3</span><p>新因子要跨過的門檻。太多人在同一份資料裡找規律，傳統的 2 已經不夠。</p><small style="color:inherit"><a href="https://nber.org/papers/w20592">Harvey、Liu 與 Zhu，2016</a></small></div>
+<div><span class="big">&lt; 1%</span><p>台灣當沖客中，扣除費用後能穩定賺到超額報酬的比例，1992 到 2006 年。</p><small style="color:inherit"><a href="https://ideas.repec.org/a/eee/finmar/v18y2014icp1-24.html">Barber 等人，2014</a></small></div></div></div>
+<div class="band"><h2>依照你現在的程度開始</h2><div class="three rows">
+<div><h3>完全沒接觸過</h3><p>先花一個小時了解<a href="#roles">量化研究在做什麼</a>，再讀<a href="#concepts">核心觀念</a>。看不懂公式沒關係，先懂它在回答什麼問題。</p></div>
+<div><h3>會一點 Python 或統計</h3><p>到<a href="#path">學習路線</a>勾掉會的科目，然後直接做<a href="#projects">專案一</a>。卡住的地方就是你該補的科目。</p></div>
+<div><h3>已經跑過回測</h3><p>去<a href="#traps">陷阱博物館</a>用檢查表重看自己的結果，再用<a href="#projects">專案五</a>算出它有多少成分是運氣。</p></div></div></div>
+</section>
+
+<section id="v-roles" hidden>
+<div class="band red"><h1>量化研究在做什麼</h1><p style="margin:16px 0 0">提出一個關於市場的假設，用資料想辦法推翻它。推翻不了，而且扣掉成本還有正的期望值，才拿去交易。</p></div>
+<div class="band"><h2>研究的六個步驟，用月營收當例子</h2><ol class="steps" id="steps"></ol></div>
+<div class="band soft"><h2>四種角色，產出不同</h2><table class="stack"><thead><tr><th>角色</th><th>每天做的事</th><th>最需要的能力</th><th>交出什麼</th></tr></thead><tbody id="roles"></tbody></table></div>
+<div class="band two"><div><h2>買方用自己的判斷賺錢</h2><p>避險基金、自營交易公司、投信與部分造市商屬於這一邊。研究成果直接用損益衡量，重心在統計、因子和機器學習。</p></div><div><h2>賣方替產品定價和避險</h2><p>投資銀行與券商的衍生品部門屬於這一邊。工作是算出商品的合理價格、管理風險並符合監理要求，重心在隨機微積分和數值方法。</p></div></div>
+</section>
+
+<section id="v-path" hidden>
+<div class="band blue"><h1>學習路線</h1><p style="margin:16px 0 0">三個階段依序走完，再選一條分流。每一階段都有一個里程碑，做得出來才往下走。</p></div>
+<div class="band soft"><h2>算算你需要多久</h2>
+<div class="ctl"><label for="hpw">每週能投入 <b id="hpwv"></b> 小時<input type="range" id="hpw" min="4" max="40" step="1" value="16"></label></div>
+<div id="plan" aria-live="polite"></div><p class="note" style="margin-top:14px">時數是本站估計，會因基礎而差很多。勾選下面已經會的科目，時間會跟著減少。勾選紀錄只存在你這台裝置的瀏覽器裡。</p></div>
+<div class="band" id="subs"></div>
+</section>
+
+<section id="v-concepts" hidden>
+<div class="band black"><h1>核心觀念</h1><p style="margin:16px 0 0">先讀懂每個詞在回答什麼問題，再記公式。</p></div>
+<div class="band soft"><h2>要觀察多久，才能說不是運氣？</h2><p>t 值大約等於年化 Sharpe 乘上年數的平方根。Sharpe 越低，需要的歷史越長。拖動看看。</p>
+<div class="ctl"><label for="sr">策略的年化 Sharpe：<b id="srv"></b><input type="range" id="sr" min="0.2" max="3" step="0.1" value="0.6"></label></div>
+<div class="read" id="srout" aria-live="polite"></div><p class="note">假設每期報酬彼此獨立，且你只測了這一個策略。測得越多，需要的時間越長。</p></div>
+<div class="band"><h2>名詞對照</h2><input type="search" id="q" placeholder="搜尋名詞，例如 Sharpe" aria-label="搜尋名詞"><div id="terms" class="rows" style="margin-top:22px"></div></div>
+</section>
+
+<section id="v-traps" hidden>
+<div class="band amber"><h1>陷阱博物館</h1><p style="margin:16px 0 0">漂亮的回測大多是這些錯誤做出來的。下面的實驗用電腦亂數產生價格，裡面沒有任何真正的規律，你會看到假的獲利怎麼出現。</p></div>
+<div class="band"><h2>試得夠多，總會撈到一個「好策略」</h2><p>每個策略都是純粹擲骰子。我們挑出前兩年 Sharpe 最高的那一個，再看它接下來兩年的表現。</p>
+<div class="ctl"><label for="n">一共試了 <b id="nv"></b> 個策略<input type="range" id="n" min="1" max="500" value="200"></label><div><button id="again1">換一批亂數</button></div></div>
+<div class="read" id="ofout" aria-live="polite"></div><svg id="of" height="320" role="img" aria-label="最佳策略在挑選期上漲，之後失去優勢的累積報酬圖"></svg>
+<p style="margin-top:16px"><b>怎麼避免：</b>記下試過的每一個版本，留一段從頭到尾沒看過的資料，並用 Deflated Sharpe Ratio 依嘗試次數打折。</p></div>
+<div class="band soft"><h2>早一天知道答案，亂數也能賺錢</h2><p>規則很單純：收盤價站上 20 日均線就持有。唯一的差別是，用今天收盤的訊號賺「今天」的漲幅，還是「明天」的。</p>
+<button id="again2">換一批亂數</button><svg id="la" height="300" role="img" aria-label="偷看當日收盤與隔日才交易的累積報酬比較" style="margin-top:14px"></svg>
+<p style="margin-top:16px"><b>怎麼避免：</b>每筆資料都記錄「何時能知道」。台股月營收最晚次月 10 日公告；一般公司季報期限是 5/15、8/14、11/14，年報是 3/31。用資料所屬月份直接交易，就是偷看。</p></div>
+<div class="band"><h2>只看還活著的公司，報酬會變高</h2><p>模擬 300 檔股票的十年。股價跌到起點的 20% 就下市。如果你的名單是「今天還在交易的股票」，那些失敗者早就不見了。</p>
+<button id="again3">換一批亂數</button><div id="sv" style="margin-top:14px" aria-live="polite"></div>
+<p style="margin-top:16px"><b>怎麼避免：</b>使用包含下市股票的資料庫，並用每個時間點當時的成分股名單。做不到，就在報告裡寫明這個偏誤。</p></div>
+<div class="band soft"><h2>台股的交易成本會吃掉多少？</h2>
+<div class="ctl"><label for="trips">每年完整買賣 <b id="tripsv"></b> 次<input type="range" id="trips" min="1" max="250" value="24"></label><label for="disc">手續費折數 <b id="discv"></b><input type="range" id="disc" min="2" max="10" step="0.5" value="6"></label><label for="kind">商品<select id="kind"><option value="0.3">一般股票（證交稅 0.3%）</option><option value="0.15">現股當沖（證交稅 0.15%）</option><option value="0.1">股票型 ETF（證交稅 0.1%）</option></select></label></div>
+<div class="read" id="costout" aria-live="polite"></div><div id="costbar"></div>
+<p class="note" style="margin-top:12px">牌告手續費 0.1425%，買賣各收一次；證交稅只在賣出時收。當沖減半稅率適用到 2027 年底。未計入最低手續費（常見為 20 元）、買賣價差、滑價與借券費，所以真實成本更高。折數請以你的券商為準，參考<a href="https://www.esunsec.com.tw/campaign/trade-fee">玉山證券費率說明</a>與<a href="https://www.cna.com.tw/news/afe/202603180213.aspx">中央社報導</a>。</p></div>
+<div class="band"><h2>學術界也會中招</h2><div class="two"><div><h3>97 個選股規律的報酬衰退</h3><div id="mp"></div><small>原始樣本期間設為 100。<a href="https://doi.org/10.1111/jofi.12365">McLean 與 Pontiff，2016</a></small></div><div><h3>Smart beta 指數在 ETF 上市前後</h3><div id="sb"></div><small>經市場調整的年報酬，上市後論文摘要給的範圍是約 −0.5% 到 −1%，圖中取 −1%。<a href="https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/smart-beta-mirage/35CA1CEA091A485DDA960BB2D9930BC9">Huang、Song 與 Xiang，2024</a></small></div></div></div>
+<div class="band black"><h2>相信一份回測之前，先問這十題</h2><div class="two" id="chk"></div></div>
+</section>
+
+<section id="v-cases" hidden>
+<div class="band red"><h1>真實案例</h1><p style="margin:16px 0 0">每個成功的故事，都有一個用類似方法失敗的對照組。成對讀，才知道界線在哪裡。</p></div>
+<div class="band"><h2>動量策略在三個月內翻車</h2><p>買進過去的贏家、放空過去的輸家，長期平均有效。但 2009 年 3 到 5 月市場急彈時，被放空的輸家漲得最兇。</p><div id="mom"></div><small>美股各組在 2009 年 3 到 5 月的報酬。<a href="https://www.nber.org/papers/w20439">Daniel 與 Moskowitz，Momentum Crashes</a></small></div>
+<div class="band soft"><h2>LTCM：四年好成績，一個月虧掉 44%</h2><div id="ltcm"></div><p style="margin-top:14px">1997 年底，這家由諾貝爾獎得主參與的基金，每 1 美元資本背著約 30 美元負債。1998 年俄羅斯違約後，各市場的價差一起擴大，最後由 14 家金融機構注資約 36 億美元接手。<b>模型的方向可能是對的，但槓桿讓它等不到那一天。</b></p><small><a href="https://www.federalreservehistory.org/essays/ltcm-near-failure">Federal Reserve History</a></small></div>
+<div class="band two" id="cases"></div>
+<div class="band green"><h2>台灣的證據</h2><div class="three" id="tw"></div></div>
+</section>
+
+<section id="v-library" hidden>
+<div class="band green"><h1>論文、資料與教材</h1><p style="margin:16px 0 0">論文不用從頭讀到尾。先看摘要和第一張結果表，再問：樣本是哪段期間？扣成本了嗎？</p></div>
+<div class="band"><h2>建議閱讀順序的經典論文</h2><label for="topic">主題<br><select id="topic"></select></label><table class="stack" style="margin-top:16px"><thead><tr><th>論文</th><th>它回答的問題</th><th>難度</th></tr></thead><tbody id="papers"></tbody></table></div>
+<div class="band soft"><h2>資料與練習平台</h2><table class="stack"><thead><tr><th>來源</th><th>有什麼</th><th>要注意</th></tr></thead><tbody id="data"></tbody></table></div>
+<div class="band"><h2>課程與書</h2><table class="stack"><thead><tr><th>教材</th><th>適合</th><th>怎麼用</th></tr></thead><tbody id="books"></tbody></table></div>
+</section>
+
+<section id="v-projects" hidden>
+<div class="band blue"><h1>五個台股專案</h1><p style="margin:16px 0 0">由淺入深，每個都能放進作品集。重點是寫清楚你怎麼檢查自己，賺不賺錢是其次。</p></div>
+<div class="band soft"><h2>先準備共用工具</h2><p>安裝 Python 3.10 以上版本，把下面這段存成 <code>tw.py</code>，和專案檔放在同一個資料夾。資料來自 <a href="https://finmind.github.io/">FinMind</a>：不註冊每小時 300 次，註冊後 600 次。官方的還原股價需要付費會員，所以這裡示範自己還原。</p><div id="c-tw"></div></div>
+<div class="band" id="proj"></div>
+</section>
+
+<section id="v-career" hidden>
+<div class="band black"><h1>作品集與面試</h1><p style="margin:16px 0 0">面試官想知道的是你怎麼思考。一份承認失敗、過程完整的研究，比一條不合理的漂亮曲線更有說服力。</p></div>
+<div class="band two"><div><h2>一份研究報告該有的內容</h2><ol id="report"></ol></div><div><h2>作品集網站怎麼擺</h2><ul><li>首頁用一句話說明你研究什麼，並放兩到三份代表作。</li><li>每份作品先寫結論和限制，再放圖表，最後連到 GitHub。</li><li>GitHub 要有 README、安裝步驟和固定的套件版本，讓別人能重跑。</li><li>至少一份作品使用公開資料、不依賴任何競賽平台，證明你能獨立完成。</li><li>在競賽平台或公司做的研究，先看使用條款。不要公開策略公式，改寫研究流程、測試方法和學到的事。</li></ul></div></div>
+<div class="band soft"><h2>不同職位看重的東西</h2><table class="stack"><thead><tr><th>職位</th><th>面試常考</th><th>最有說服力的作品</th></tr></thead><tbody id="jobs"></tbody></table></div>
+<div class="band"><h2>自己先想，再打開答案</h2><div id="quiz"></div></div>
+</section>
+</main>
+<footer class="band soft"><p>本站為學習用途，不構成投資建議。互動圖表使用電腦亂數，不代表任何真實商品。法規、費率與資料來源於 2026 年 12 月 24 日查核，使用前請再確認最新公告。</p></footer>
+<script src="code.js"></script><script src="app.js"></script>
+</body></html>
